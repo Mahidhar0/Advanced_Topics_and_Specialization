@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  analytics-service:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: analytics-event-service:latest
+    container_name: analytics_event_service
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=production
+      - APP_DEBUG=false
+      - APP_LOG_LEVEL=INFO
+      - APP_JSON_LOGS=true
+      - APP_DATABASE_URL=sqlite+aiosqlite:////app/data/analytics_events.db
+      - APP_PIPELINE_WORKERS=8
+      - APP_CACHE_CAPACITY=2000
+    volumes:
+      - analytics_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  analytics_data:
